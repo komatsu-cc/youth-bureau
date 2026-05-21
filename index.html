@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自由民主党 石川県小松支部 青年部・青年局</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jimin: {
+                            red: '#E60012',      /* 情熱・行動・決断 */
+                            blue: '#004098',     /* 信頼・実績・安全 */
+                            lightgrey: '#F4F6F9',
+                            dark: '#1A2A44',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .timeline-badge::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            bottom: -40px;
+            width: 2px;
+            background: #004098;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-badge::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800 antialiased leading-relaxed">
+
+    <!-- ヘッダー / ナビゲーション -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- ロゴ領域 -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-jimin-red text-white p-2.5 rounded-lg font-black tracking-wider text-sm sm:text-base flex flex-col justify-center items-center leading-none shadow-sm">
+                        <span>自由</span>
+                        <span>民主</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-500 font-bold block tracking-wider">自由民主党 石川県支部連合会</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-jimin-dark tracking-tight">小松支部 <span class="text-jimin-red">青年部・青年局</span></h1>
+                    </div>
+                </div>
+                <!-- デスクトップ用ナビ -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4">
+                    <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-jimin-blue hover:bg-gray-50 transition">私たちについて</a>
+                    <a href="#structure" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-jimin-blue hover:bg-gray-50 transition">組織・役員</a>
+                    <a href="#activities" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-jimin-blue hover:bg-gray-50 transition">活動報告</a>
+                    <a href="#schedule" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-jimin-blue hover:bg-gray-50 transition">日程案内</a>
+                </nav>
+                <!-- 右側 CTA -->
+                <div class="flex items-center space-x-2">
+                    <a href="#join" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold text-white bg-jimin-red hover:bg-red-700 active:scale-95 transition-all shadow-md shadow-red-200">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                        力を貸す / 入会
+                    </a>
+                    <!-- モバイルメニューボタン -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none" aria-label="メニューを開閉">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-inner px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-jimin-blue transition">私たちについて</a>
+            <a href="#structure" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-jimin-blue transition">組織・役員</a>
+            <a href="#activities" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-jimin-blue transition">活動報告</a>
+            <a href="#schedule" class="block px-4 py-3 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-jimin-blue transition">日程案内</a>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="relative bg-gradient-to-br from-jimin-dark via-jimin-blue to-blue-900 text-white overflow-hidden py-16 sm:py-24 lg:py-32">
+        <!-- バックグラウンド装飾 -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-jimin-red rounded-full filter blur-3xl opacity-20 pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-400 rounded-full filter blur-3xl opacity-20 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- テキスト -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider text-white bg-jimin-red shadow-sm mb-6 uppercase">
+                        自民党小松支部 青年部・青年局 公式ポータル
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+                        小松の未来を、<br class="hidden sm:inline" />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-orange-300 to-white">若い力</span>で切り拓く。
+                    </h2>
+                    <p class="text-base sm:text-lg md:text-xl text-blue-100 max-w-2xl mx-auto lg:mx-0 mb-8 font-medium leading-relaxed">
+                        地域に根差し、若い感性と熱意で政策を提言・実行する。自民党小松支部は、次世代へ繋ぐ確かな街づくりに全力で挑んでいます。
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#join" class="inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-jimin-red hover:bg-red-700 active:scale-95 transition-all shadow-lg shadow-red-900/40">
+                            共に活動する（入党・サポーター）
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                        <a href="#activities" class="inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-gray-200 bg-white/10 hover:bg-white/20 active:scale-95 transition-all border border-white/25">
+                            最近の活動実績を見る
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ビジュアル・画像エリア / 象徴イラスト -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-jimin-red to-blue-500 rounded-2xl transform rotate-3 scale-105 opacity-30 filter blur-lg"></div>
+                        <div class="relative bg-jimin-dark border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                                <span class="font-extrabold text-sm sm:text-base tracking-wider text-blue-300">最新ピックス</span>
+                                <span class="text-xs bg-white/10 px-2.5 py-1 rounded text-gray-300">令和8年5月更新</span>
+                            </div>
+                            <div class="space-y-4 text-sm">
+                                <div class="p-3.5 bg-white/5 hover:bg-white/10 rounded-xl transition border border-white/5">
+                                    <span class="text-xs text-red-400 font-bold block mb-1">石川県連 快挙</span>
+                                    <p class="font-bold text-white leading-snug">
+                                        学生部全国大会にて石川県連学生部（直江耀一朗さん）が最優秀「総裁賞」を受賞！
+                                    </p>
+                                </div>
+                                <div class="p-3.5 bg-white/5 hover:bg-white/10 rounded-xl transition border border-white/5">
+                                    <span class="text-xs text-blue-300 font-bold block mb-1">小松の若い力</span>
+                                    <p class="font-bold text-white leading-snug">
+                                        岡山晃宏市議（青年局長）と木村賢治市議（青年部長）が緊密に連携し、地域からダイレクトに国政へ声を届けます。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 私たちについて (理念セクション) -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-jimin-red font-bold text-sm tracking-wider uppercase block mb-3">MISSION & VISION</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-jimin-dark tracking-tight">
+                    小松支部 青年部・青年局のビジョン
+                </h2>
+                <div class="w-16 h-1.5 bg-jimin-red mx-auto mt-4 rounded-full"></div>
+                <p class="mt-6 text-base sm:text-lg text-gray-600 font-medium">
+                    私たちは45歳以下の青年国会議員、地方議会議員、そして志高き地域の一般青年党員で構成される、自民党で最もエネルギッシュな組織です。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+                <!-- カード 1 -->
+                <div class="bg-jimin-lightgrey p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-jimin-blue/10 text-jimin-blue flex items-center justify-center rounded-xl mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-jimin-dark mb-4">草の根の声を政策へ</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            小松市内の駅頭や役所前での街頭宣伝を定期的に実施。拉致問題をはじめとする国家課題の喚起や、市民の切実な声を集約し、県議会・国政へ直接繋げています。
+                        </p>
+                    </div>
+                </div>
+                <!-- カード 2 -->
+                <div class="bg-jimin-lightgrey p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-jimin-red/10 text-jimin-red flex items-center justify-center rounded-xl mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-jimin-dark mb-4">ファーストペンギン精神</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            「荒波に果敢に飛び込む精神」を脈々と受け継ぎ、タブーなき政策議論、SNSを活用した広報活動、ITやデジタルを駆使した最新政治の発信に率先して挑戦します。
+                        </p>
+                    </div>
+                </div>
+                <!-- カード 3 -->
+                <div class="bg-jimin-lightgrey p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-green-100 text-green-700 flex items-center justify-center rounded-xl mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 .364l-.707 .707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-jimin-dark mb-4">次世代リーダーの育成</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            18歳から所属できる学生部の拡大を支援。全国の学生プレゼンコンテストでの日本一（総裁賞）獲得など、明日の小松と日本を創る若い人材に学びと活躍の場を提供します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 組織・役員紹介 (資料データに基づく) -->
+    <section id="structure" class="py-16 sm:py-24 bg-jimin-lightgrey">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-jimin-blue font-bold text-sm tracking-wider uppercase block mb-3">OFFICERS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-jimin-dark tracking-tight">
+                    小松支部の青年リーダー紹介
+                </h2>
+                <p class="mt-4 text-sm text-gray-500 font-medium">令和8年5月22日役員体制案に基づく公式情報</p>
+                <div class="w-16 h-1.5 bg-jimin-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- 代表者 3名の紹介 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 竹田 良平 県議 -->
+                <div class="bg-white rounded-2xl shadow-md border border-gray-150 overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div class="h-4 bg-jimin-blue"></div>
+                    <div class="p-8 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-jimin-blue mb-4">
+                            県連 青年部長 / 小松選出県議
+                        </span>
+                        <h3 class="text-2xl font-black text-jimin-dark mb-1">竹田 良平</h3>
+                        <p class="text-xs text-gray-400 mb-6 font-bold">たけだ りょうへい</p>
+                        <div class="border-t border-gray-100 pt-6 space-y-2 text-sm text-left">
+                            <div class="flex justify-between"><span class="text-gray-500">役職</span><span class="font-bold text-gray-800">石川県議会議員</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">所属支部</span><span class="font-bold text-gray-800">小松市支部</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">ミッション</span><span class="font-bold text-jimin-blue">小松と県政を結ぶ若い絆</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 岡山 晃宏 市議 -->
+                <div class="bg-white rounded-2xl shadow-md border-2 border-jimin-red overflow-hidden transform hover:-translate-y-1 transition duration-300 relative">
+                    <div class="absolute top-0 right-0 bg-jimin-red text-white text-[10px] font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
+                        青年局長
+                    </div>
+                    <div class="h-4 bg-jimin-red"></div>
+                    <div class="p-8 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-jimin-red mb-4">
+                            小松支部 青年局長 / 幹事長
+                        </span>
+                        <h3 class="text-2xl font-black text-jimin-dark mb-1">岡山 晃宏</h3>
+                        <p class="text-xs text-gray-400 mb-6 font-bold">おかやま あきひろ</p>
+                        <div class="border-t border-gray-100 pt-6 space-y-2 text-sm text-left">
+                            <div class="flex justify-between"><span class="text-gray-500">役職</span><span class="font-bold text-gray-800">小松市議会議員</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">青年局分担</span><span class="font-bold text-gray-800">県連青年局幹事長</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">ミッション</span><span class="font-bold text-jimin-red">小松の青年局の先頭に立つ</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 木村 賢治 市議 -->
+                <div class="bg-white rounded-2xl shadow-md border border-gray-150 overflow-hidden transform hover:-translate-y-1 transition duration-300">
+                    <div class="h-4 bg-jimin-blue"></div>
+                    <div class="p-8 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-jimin-blue mb-4">
+                            小松支部 青年部長
+                        </span>
+                        <h3 class="text-2xl font-black text-jimin-dark mb-1">木村 賢治</h3>
+                        <p class="text-xs text-gray-400 mb-6 font-bold">きむら けんじ</p>
+                        <div class="border-t border-gray-100 pt-6 space-y-2 text-sm text-left">
+                            <div class="flex justify-between"><span class="text-gray-500">役職</span><span class="font-bold text-gray-800">小松市議会議員</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">所属支部</span><span class="font-bold text-gray-800">小松市支部 青年部長</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">ミッション</span><span class="font-bold text-gray-800">地域の草の根活動を統括</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 小松地域 組織図サマリー -->
+            <div class="mt-16 bg-white p-6 sm:p-10 rounded-2xl border border-gray-200 max-w-5xl mx-auto">
+                <h4 class="text-lg sm:text-xl font-bold text-jimin-dark mb-6 flex items-center">
+                    <span class="w-3.5 h-3.5 bg-jimin-red rounded-full mr-2.5"></span>
+                    自由民主党石川県支部連合会における小松の位置づけ
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div class="p-4 bg-jimin-lightgrey rounded-xl">
+                        <h5 class="font-extrabold text-jimin-blue mb-2">● 県連青年部</h5>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            県議である<span class="font-bold text-gray-800">竹田良平氏（小松）</span>が青年部長を務め、石川県全体の青年世代を牽引。幹事長の道上周太氏（金沢市議）らと共に強固な活動基盤を有します。
+                        </p>
+                    </div>
+                    <div class="p-4 bg-jimin-lightgrey rounded-xl">
+                        <h5 class="font-extrabold text-jimin-blue mb-2">● 県連青年局</h5>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            小松市議の<span class="font-bold text-gray-800">岡山晃宏氏</span>が幹事長として活動を支え、寶達典久県議（青年局長）らと連携。街頭活動や拉致問題等の啓発活動の実働部隊として活動。
+                        </p>
+                    </div>
+                    <div class="p-4 bg-jimin-lightgrey rounded-xl">
+                        <h5 class="font-extrabold text-jimin-blue mb-2">● 学生部</h5>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            直江耀一朗学生部長（金沢大学）を中心に政策提言に取り組み、党本部プレゼン大会で最優秀「総裁賞」を受賞。小松の学生も参画可能です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活動報告 (年表/タイムライン) -->
+    <section id="activities" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-jimin-red font-bold text-sm tracking-wider uppercase block mb-3">ACTIVITY REPORT</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-jimin-dark tracking-tight">
+                    活動報告：地域と全国を駆ける青年組織
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-gray-500 font-medium">資料：令和7年度〜令和8年度の実績記録</p>
+                <div class="w-16 h-1.5 bg-jimin-red mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- タブ切り替えボタン -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex bg-jimin-lightgrey p-1 rounded-xl shadow-inner">
+                    <button id="tab-all-btn" onclick="switchActivityTab('all')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-jimin-blue shadow-md transition-all duration-200">
+                        すべての活動
+                    </button>
+                    <button id="tab-komatsu-btn" onclick="switchActivityTab('komatsu')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-gray-600 hover:text-jimin-blue transition-all duration-200">
+                        小松・街頭行動ハイライト
+                    </button>
+                    <button id="tab-national-btn" onclick="switchActivityTab('national')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-gray-600 hover:text-jimin-blue transition-all duration-200">
+                        党本部・全国活動
+                    </button>
+                </div>
+            </div>
+
+            <!-- タイムライン本体 -->
+            <div class="max-w-4xl mx-auto relative">
+                
+                <!-- タイムラインリスト -->
+                <div id="timeline-list" class="space-y-8">
+                    
+                    <!-- アイテム 1 -->
+                    <div class="timeline-item flex gap-4 sm:gap-6 relative" data-cat="komatsu">
+                        <div class="timeline-badge flex-none relative z-10">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-jimin-blue/10 border-2 border-jimin-blue flex items-center justify-center text-jimin-blue font-bold text-xs">
+                                6月
+                            </div>
+                        </div>
+                        <div class="flex-grow bg-jimin-lightgrey p-5 sm:p-6 rounded-2xl border border-gray-150 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs bg-jimin-blue text-white font-bold px-2.5 py-1 rounded-full uppercase">県内各所・小松</span>
+                                <span class="text-xs text-gray-500 font-bold">令和7年6月7日</span>
+                            </div>
+                            <h4 class="text-lg font-black text-jimin-dark mb-2">全国一斉街頭行動（小松市等で開催）</h4>
+                            <p class="text-sm text-gray-600">
+                                北朝鮮による拉致問題解決に向け、野々市・加賀・小松・能美・川北・白山・津幡など石川県内の主要駅頭・庁舎前にて実施。地元の岡山晃宏市議や国会議員が参加し、国民世論の喚起を熱烈に訴えました。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- アイテム 2 -->
+                    <div class="timeline-item flex gap-4 sm:gap-6 relative" data-cat="national">
+                        <div class="timeline-badge flex-none relative z-10">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-green-100 border-2 border-green-600 flex items-center justify-center text-green-700 font-bold text-xs">
+                                5月
+                            </div>
+                        </div>
+                        <div class="flex-grow bg-jimin-lightgrey p-5 sm:p-6 rounded-2xl border border-gray-150 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs bg-green-600 text-white font-bold px-2.5 py-1 rounded-full uppercase">学生部・党本部</span>
+                                <span class="text-xs text-gray-500 font-bold">令和7年5月25日</span>
+                            </div>
+                            <h4 class="text-lg font-black text-jimin-dark mb-2">全国学生部研修会にて最優秀「総裁賞」受賞</h4>
+                            <p class="text-sm text-gray-600">
+                                自由民主党本部で開催された学生部全国大会の「政策プレゼンテーションコンテスト」にて、石川県連学生部の直江耀一朗さんが全国の並み居る強豪を抑え、最高栄誉である「総裁賞」を見事獲得！
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- アイテム 3 -->
+                    <div class="timeline-item flex gap-4 sm:gap-6 relative" data-cat="national">
+                        <div class="timeline-badge flex-none relative z-10">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-jimin-red/10 border-2 border-jimin-red flex items-center justify-center text-jimin-red font-bold text-xs">
+                                9月
+                            </div>
+                        </div>
+                        <div class="flex-grow bg-jimin-lightgrey p-5 sm:p-6 rounded-2xl border border-gray-150 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs bg-jimin-red text-white font-bold px-2.5 py-1 rounded-full uppercase">総裁選挙・党本部</span>
+                                <span class="text-xs text-gray-500 font-bold">令和7年9月23日</span>
+                            </div>
+                            <h4 class="text-lg font-black text-jimin-dark mb-2">総裁選挙 公開討論会への役員参加</h4>
+                            <p class="text-sm text-gray-600">
+                                党本部8階大ホールで開催された、青年局・女性局主催の「総裁選公開討論会」に石川県連役員・小松支部代表として参加。政策論争を間近で傍聴し、新時代の日本の方向性を共に議論しました。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- アイテム 4 -->
+                    <div class="timeline-item flex gap-4 sm:gap-6 relative" data-cat="komatsu">
+                        <div class="timeline-badge flex-none relative z-10">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-jimin-blue/10 border-2 border-jimin-blue flex items-center justify-center text-jimin-blue font-bold text-xs">
+                                5月
+                            </div>
+                        </div>
+                        <div class="flex-grow bg-jimin-lightgrey p-5 sm:p-6 rounded-2xl border border-gray-150 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs bg-jimin-blue text-white font-bold px-2.5 py-1 rounded-full uppercase">石川・金沢</span>
+                                <span class="text-xs text-gray-500 font-bold">令和8年5月22日</span>
+                            </div>
+                            <h4 class="text-lg font-black text-jimin-dark mb-2">県連 青年部局合同会議（大会代替）開催</h4>
+                            <p class="text-sm text-gray-600">
+                                ホテル金沢にて岡山晃宏小松市議の司会のもと青年局・青年部合同会議を開催。令和7年度の各種精力的な活動を報告するとともに、役員改選（岡山晃宏氏、木村賢治氏、竹田良平氏ら小松支部メンバーの体制を確立）を議決。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- アイテム 5 -->
+                    <div class="timeline-item flex gap-4 sm:gap-6 relative" data-cat="national">
+                        <div class="timeline-badge flex-none relative z-10">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-green-100 border-2 border-green-600 flex items-center justify-center text-green-700 font-bold text-xs">
+                                1月
+                            </div>
+                        </div>
+                        <div class="flex-grow bg-jimin-lightgrey p-5 sm:p-6 rounded-2xl border border-gray-150 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs bg-green-600 text-white font-bold px-2.5 py-1 rounded-full uppercase">ブロック・富山</span>
+                                <span class="text-xs text-gray-500 font-bold">令和8年1月21日</span>
+                            </div>
+                            <h4 class="text-lg font-black text-jimin-dark mb-2">北陸信越ブロック合同会議</h4>
+                            <p class="text-sm text-gray-600">
+                                オークスカナルパークホテル富山にて開催。平沼正二郎党本部青年局長や、北信越ブロック5県連の代表者が一堂に会し、能登半島地震からの真の「復興と挑戦」を含めた、北陸の強固なネットワーク強化を誓いました。
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 今後のスケジュール -->
+    <section id="schedule" class="py-16 sm:py-24 bg-jimin-lightgrey">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- スケジュールのコンテンツ -->
+                <div class="lg:col-span-5">
+                    <span class="text-jimin-blue font-bold text-sm tracking-wider uppercase block mb-3">UPCOMING SCHEDULE</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-jimin-dark tracking-tight leading-tight">
+                        令和8年活動計画・<br />スケジュール案
+                    </h2>
+                    <div class="w-12 h-1.5 bg-jimin-blue mt-4 mb-6 rounded-full"></div>
+                    <p class="text-gray-600 text-sm sm:text-base mb-8 font-medium">
+                        私たちは年間を通じて、地域に根ざした草の根街頭活動をはじめ、国会議員・有識者を招聘した「シリーズ講座」を計画しています。随時、一般サポーターや学生部員の体験参加を歓迎しています。
+                    </p>
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                        <h4 class="font-extrabold text-jimin-red text-sm mb-2 flex items-center">
+                            <span class="w-2.5 h-2.5 bg-jimin-red rounded-full mr-1.5"></span>
+                            サポーター大募集
+                        </h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            「どんな雰囲気なのか見てみたい」「青年議員たちと懇談してみたい」という方も大歓迎。気軽にお問い合わせ・ご参加ください。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- スケジュールリスト -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-jimin-blue text-white font-extrabold px-3 py-2 rounded-lg text-center leading-none min-w-[70px]">
+                                <span class="text-xs block text-blue-200 uppercase">5月</span>
+                                <span class="text-lg">23日</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-jimin-dark text-base sm:text-lg">全国青年部長・青年局長会議・研修会</h4>
+                                <p class="text-xs text-gray-500">自民党本部8階ホール / 松田馨社長、垂秀夫大使ら登壇</p>
+                            </div>
+                        </div>
+                        <span class="inline-block px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-50 rounded-full">党本部</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-jimin-blue text-white font-extrabold px-3 py-2 rounded-lg text-center leading-none min-w-[70px]">
+                                <span class="text-xs block text-blue-200 uppercase">5月</span>
+                                <span class="text-lg">24日</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-jimin-dark text-base sm:text-lg">学生部全国協議会総会・プレゼン大会</h4>
+                                <p class="text-xs text-gray-500">有村治子総務会長・片山さつき大臣による特別講演</p>
+                            </div>
+                        </div>
+                        <span class="inline-block px-2.5 py-1 text-xs font-bold text-blue-700 bg-blue-50 rounded-full">学生部</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-gray-200 text-gray-700 font-extrabold px-3 py-2 rounded-lg text-center leading-none min-w-[70px]">
+                                <span class="text-xs block text-gray-500 uppercase">10月</span>
+                                <span class="text-xs">15日前後</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-jimin-dark text-base sm:text-lg">「北朝鮮拉致問題解決」全国一斉街頭</h4>
+                                <p class="text-xs text-gray-500">被害者帰国日に合わせ、小松市・野々市・金沢市等の駅頭で調整</p>
+                            </div>
+                        </div>
+                        <span class="inline-block px-2.5 py-1 text-xs font-bold text-red-700 bg-red-50 rounded-full">小松・県内</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 入党案内 ＆ お問い合わせ・応募フォーム -->
+    <section id="join" class="py-16 sm:py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-jimin-dark/5 to-jimin-red/5 pointer-events-none"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-jimin-red font-bold text-sm tracking-wider uppercase block mb-3">JOIN US & ACTION</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-jimin-dark tracking-tight">
+                    自民党小松支部で共に歩もう
+                </h2>
+                <div class="w-16 h-1.5 bg-jimin-red mx-auto mt-4 rounded-full"></div>
+                <p class="mt-6 text-base sm:text-lg text-gray-600 font-medium">
+                    あなたの若い感性、地域の課題解決への想いを求めています。党員、一般サポーター、学生部へのエントリーを心より歓迎いたします。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-150 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                <!-- 左側 インフォメーション -->
+                <div class="md:col-span-5 bg-gradient-to-b from-jimin-dark to-jimin-blue text-white p-8 sm:p-10 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-xl font-black mb-6 border-b border-white/10 pb-4">会員区分・資格</h4>
+                        <ul class="space-y-4 text-sm font-medium">
+                            <li class="flex items-start">
+                                <span class="text-jimin-red text-lg mr-2">✔</span>
+                                <div>
+                                    <strong class="text-white">一般青年党員</strong>
+                                    <p class="text-xs text-blue-200 mt-0.5">満18歳〜45歳未満の方。小松市の街づくりに深く関わります。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-jimin-red text-lg mr-2">✔</span>
+                                <div>
+                                    <strong class="text-white">学生サポーター</strong>
+                                    <p class="text-xs text-blue-200 mt-0.5">高校生・大学生・専門学生。政策立案・イベント運営体験可能。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-jimin-red text-lg mr-2">✔</span>
+                                <div>
+                                    <strong class="text-white">活動サポーター（ボランティア）</strong>
+                                    <p class="text-xs text-blue-200 mt-0.5">街頭活動のビラ配りやイベントお手伝いなど、マイペースに支援。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 text-xs text-blue-150 leading-relaxed pt-4 border-t border-white/10">
+                        ※ご送信いただいた内容は厳重に管理し、自民党小松支部・青年部局の活動に関する目的以外には使用いたしません。
+                    </div>
+                </div>
+
+                <!-- 右側 応募フォーム -->
+                <div class="md:col-span-7 p-8 sm:p-10 relative">
+                    <form id="jimin-apply-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label for="name" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">お名前（必須）</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-jimin-blue focus:border-transparent outline-none transition" placeholder="山田 太郎">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="age" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">年齢（必須）</label>
+                                <input type="number" id="age" required min="15" max="100" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-jimin-blue focus:border-transparent outline-none transition" placeholder="25">
+                            </div>
+                            <div>
+                                <label for="category" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">ご希望の関わり方</label>
+                                <select id="category" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-jimin-blue focus:border-transparent outline-none transition">
+                                    <option value="member">一般青年党員として入党</option>
+                                    <option value="student">学生部（サポーター）</option>
+                                    <option value="supporter">活動ボランティア（体験）</option>
+                                    <option value="info">まずは活動資料が欲しい</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">ご連絡先（メールまたは電話番号、必須）</label>
+                            <input type="text" id="contact" required class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-jimin-blue focus:border-transparent outline-none transition" placeholder="example@jimin.jp または 090-xxxx-xxxx">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">質問事項・ご希望（任意）</label>
+                            <textarea id="message" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-jimin-blue focus:border-transparent outline-none transition" placeholder="活動見学を希望します、岡山議員に話を聞きたいなど。"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl text-base font-bold text-white bg-jimin-blue hover:bg-blue-800 active:scale-[0.98] transition shadow-lg shadow-blue-950/20">
+                            この内容で問い合わせ・エントリーする
+                        </button>
+                    </form>
+
+                    <!-- 送信完了トースト(カスタムメッセージボックス) -->
+                    <div id="toast-success" class="hidden absolute inset-0 bg-white rounded-r-3xl flex flex-col justify-center items-center p-8 text-center transition-all duration-300">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-jimin-dark mb-2">送信が完了しました！</h4>
+                        <p class="text-sm text-gray-500 max-w-sm">
+                            ご希望ありがとうございます。内容を確認の上、小松支部 青年部・青年局担当者（または岡山晃宏議員事務所等）より折り返しご連絡いたします。
+                        </p>
+                        <button onclick="resetApplyForm()" class="mt-6 text-sm font-bold text-jimin-blue hover:underline">
+                            ← フォームに戻る
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-jimin-dark text-gray-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+                <!-- 自民党ロゴ＋紹介 -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-jimin-red text-white p-2 rounded font-black tracking-wider text-xs">
+                            自民
+                        </div>
+                        <span class="text-lg font-bold text-white">自由民主党 石川県小松支部 青年部局</span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed max-w-sm mb-4">
+                        自由民主党石川県支部連合会、および小松支部における青年国会議員、地方議会議員、一般党員の若手組織。地域の持続的な成長と、次世代への政策提言を行う実働エンジンです。
+                    </p>
+                    <div class="text-xs text-gray-500 font-bold">
+                        小松支部 青年局長：岡山 晃宏（小松市議）<br />
+                        小松支部 青年部長：木村 賢治（小松市議）
+                    </div>
+                </div>
+
+                <!-- リンク -->
+                <div class="md:col-span-3">
+                    <h5 class="text-white font-bold text-sm mb-4 border-l-4 border-jimin-blue pl-2">関連リンク</h5>
+                    <ul class="space-y-2.5 text-xs font-semibold">
+                        <li><a href="https://www.jimin.jp/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">▶ 自由民主党本部 公式サイト</a></li>
+                        <li><a href="https://youth.jimin.jp/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">▶ 自民党本部 青年局公式サイト</a></li>
+                        <li><a href="#about" class="hover:text-white transition">▶ 私たちについて</a></li>
+                        <li><a href="#activities" class="hover:text-white transition">▶ 活動報告アーカイブ</a></li>
+                    </ul>
+                </div>
+
+                <!-- 特記・オープンデータ -->
+                <div class="md:col-span-4">
+                    <h5 class="text-white font-bold text-sm mb-4 border-l-4 border-jimin-red pl-2">当サイトについて</h5>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        本ポータルサイトは、自民党小松支部および青年部局の最新活動状況を地域の皆様に向けて分かりやすく報告するため、公式議事資料をベースに作成されました。
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 自由民主党 石川県小松支部 青年部・青年局. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript 制御ロジック -->
+    <script>
+        // モバイルメニューの開閉
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        });
+
+        // モバイルリンククリック時に閉じる
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // 活動報告のカテゴリータブ切り替え
+        function switchActivityTab(category) {
+            const items = document.querySelectorAll('.timeline-item');
+            
+            // ボタンのスタイル切り替え
+            const btnAll = document.getElementById('tab-all-btn');
+            const btnKomatsu = document.getElementById('tab-komatsu-btn');
+            const btnNational = document.getElementById('tab-national-btn');
+
+            // 一旦クリア
+            [btnAll, btnKomatsu, btnNational].forEach(btn => {
+                btn.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-gray-600 hover:text-jimin-blue transition-all duration-200";
+            });
+
+            // 選択されたボタンを強調
+            if (category === 'all') {
+                btnAll.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-jimin-blue shadow-md transition-all duration-200";
+            } else if (category === 'komatsu') {
+                btnKomatsu.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-jimin-blue shadow-md transition-all duration-200";
+            } else if (category === 'national') {
+                btnNational.className = "px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-jimin-blue shadow-md transition-all duration-200";
+            }
+
+            // 要素の出し入れ
+            items.forEach(item => {
+                const itemCat = item.getAttribute('data-cat');
+                if (category === 'all' || itemCat === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 応募フォーム処理
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // フォームの入力項目取得
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const category = document.getElementById('category').value;
+            const contact = document.getElementById('contact').value;
+            const message = document.getElementById('message').value;
+
+            // コンソール確認（デバッグ用）
+            console.log("エントリー受付:", { name, age, category, contact, message });
+
+            // 送信成功トースト表示
+            const toast = document.getElementById('toast-success');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+        }
+
+        // フォームリセット
+        function resetApplyForm() {
+            document.getElementById('jimin-apply-form').reset();
+            const toast = document.getElementById('toast-success');
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
